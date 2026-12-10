@@ -19,7 +19,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.function.Function;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -37,7 +37,7 @@ public final class CivicCraft implements ModInitializer {
         var storageBlocks = new ArrayList<Block>();
         for (String wood : WOODS) {
             for (FurnitureKind kind : FurnitureKind.values()) {
-                var properties = Properties.of().strength(1.5F, 3.0F).sound(SoundType.WOOD).noOcclusion();
+                var properties = Properties.of().strength(1.5F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion();
                 if (!wood.equals("crimson") && !wood.equals("warped")) properties.ignitedByLava();
                 Block block = register(wood + "_" + kind.path, properties,
                         p -> kind.storage ? new StorageBlock(kind, p) : new FurnitureBlock(kind, p));
@@ -45,7 +45,7 @@ public final class CivicCraft implements ModInitializer {
             }
         }
         for (String color : List.of("red", "blue", "black", "white")) {
-            register(color + "_museum_stanchion", Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion(),
+            register(color + "_museum_stanchion", Properties.of().strength(1.5F).sound(BlockSoundSets.METAL).noOcclusion(),
                     StanchionBlock::new);
         }
         STORAGE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("storage"),

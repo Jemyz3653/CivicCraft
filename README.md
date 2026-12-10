@@ -1,3 +1,11 @@
+## Minecraft 26.4 — 1.1.1+26.4
+
+Updates the Fabric toolchain and compatibility target for Minecraft 26.4.
+
+Requires Java 25, Fabric Loader 0.20.1+, and Fabric API 0.169.3+26.4 for Minecraft 26.4.
+
+[Download the 26.4 JAR](releases/civiccraft-1.1.1+26.4.jar?raw=true).
+
 # CivicCraft Furniture 1.1.0
 
 Minecraft Java 26.3 · Fabric Loader 0.19.5+ · Fabric API 0.163.0+ for 26.3 · Java 25 · Client + Server.

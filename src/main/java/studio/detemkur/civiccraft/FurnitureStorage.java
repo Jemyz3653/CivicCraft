@@ -59,7 +59,7 @@ public final class FurnitureStorage extends BaseContainerBlockEntity {
         }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         var visible = NonNullList.withSize(27, ItemStack.EMPTY);
         for (int i = 0; i < kind().displaySlots; i++) visible.set(i, items.get(i).copyWithCount(1));
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
